@@ -37,9 +37,11 @@ export default function Table<T>({
           : false
       }
       rowKey={(record) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const id = (record as any).id;
         return id || Math.random().toString();
       }}
+      className="dark:text-gray-200"
       {...restProps}
     />
   );

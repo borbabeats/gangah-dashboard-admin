@@ -66,7 +66,7 @@ export default function Sidebar() {
       {/* Mobile menu button */}
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md hover:bg-gray-100"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-gray-700"
       >
         {isMobileOpen ? <CloseOutlined /> : <MenuOutlined />}
       </button>
@@ -74,7 +74,7 @@ export default function Sidebar() {
       {/* Sidebar */}
       <aside
         className={`
-          fixed left-0 top-0 h-screen bg-white border-r border-gray-200 z-40
+          fixed left-0 top-0 h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 z-40
           transition-all duration-300 ease-in-out
           ${isCollapsed ? 'w-20' : 'w-64'}
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -82,21 +82,21 @@ export default function Sidebar() {
         `}
       >
         {/* Logo/Brand */}
-        <div className="h-16 flex items-center justify-center border-b border-gray-200">
+        <div className="h-16 flex items-center justify-center border-b border-gray-200 dark:border-gray-700">
           {!isCollapsed && (
-            <h1 className="text-xl font-bold text-gray-800">Gangah Admin</h1>
+            <h1 className="text-xl font-bold text-gray-800 dark:text-gray-200">Gangah Admin</h1>
           )}
           {isCollapsed && (
-            <span className="text-xl font-bold text-gray-800">G</span>
+            <span className="text-xl font-bold text-gray-800 dark:text-gray-200">G</span>
           )}
         </div>
 
         {/* Collapse toggle (desktop) */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="hidden lg:flex absolute -right-3 top-20 w-6 h-6 bg-white border border-gray-200 rounded-full items-center justify-center shadow-sm hover:bg-gray-100"
+          className="hidden lg:flex absolute -right-3 top-20 w-6 h-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full items-center justify-center shadow-sm hover:bg-gray-100 dark:hover:bg-gray-700"
         >
-          <span className="text-xs text-gray-600">
+          <span className="text-xs text-gray-600 dark:text-gray-400">
             {isCollapsed ? '→' : '←'}
           </span>
         </button>
@@ -114,8 +114,8 @@ export default function Sidebar() {
                   w-full flex items-center gap-3 px-4 py-3 rounded-lg
                   transition-all duration-200
                   ${isActive 
-                    ? 'bg-blue-50 text-blue-600 font-medium' 
-                    : 'text-gray-600 hover:bg-gray-100'
+                    ? 'bg-[#dbe8e7] dark:bg-[#abae5d]/20 text-[#abae5d] dark:text-[#abae5d] font-medium' 
+                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                   }
                   ${isCollapsed ? 'justify-center' : ''}
                 `}
@@ -129,12 +129,12 @@ export default function Sidebar() {
         </nav>
 
         {/* Logout Button */}
-        <div className="p-3 border-t border-gray-200">
+        <div className="p-3 border-t border-gray-200 dark:border-gray-700">
           <button
             onClick={handleLogout}
             className={`
               w-full flex items-center gap-3 px-4 py-3 rounded-lg
-              text-red-600 hover:bg-red-50
+              text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30
               transition-all duration-200
               ${isCollapsed ? 'justify-center' : ''}
             `}

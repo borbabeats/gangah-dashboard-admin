@@ -50,13 +50,13 @@ export default function RegistrationsContent() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Inscrições</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Inscrições</h1>
         <Button type="primary" icon={<PlusOutlined />}>
           Nova Inscrição
         </Button>
       </div>
       
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <Table
           data={data?.data || []}
           columns={columns}

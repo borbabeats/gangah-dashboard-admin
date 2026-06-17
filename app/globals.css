@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-background: #FBFCF8;
+  --color-foreground: #212121;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @theme {
+    --color-background: #1a1b1d;
+    --color-foreground: #d0d0d0;
   }
 }
 
+.dark {
+  --color-background: #1a1b1d;
+  --color-foreground: #d0d0d0;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Force dark mode styles when .dark class is present */
+.dark .bg-white {
+  background-color: #1a1b1d !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #111213 !important;
+}
+
+.dark .text-gray-800,
+.dark .text-gray-900 {
+  color: #d0d0d0 !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-700 {
+  color: #abae5d !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #2e2f31 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: rgba(219, 232, 231, 0.1) !important;
+}
+
+.dark .bg-gray-800 {
+  background-color: #1a1b1d !important;
+}
+
+.dark .text-gray-200 {
+  color: #d0d0d0 !important;
+}
+
+.dark .text-gray-400 {
+  color: #abae5d !important;
+}
+
+/* Ant Design dark mode overrides */
+.dark .ant-table {
+  background-color: #1a1b1d !important;
+  color: #d0d0d0 !important;
+}
+
+.dark .ant-table-thead > tr > th {
+  background-color: #111213 !important;
+  color: #abae5d !important;
+  border-color: #2e2f31 !important;
+}
+
+.dark .ant-table-tbody > tr > td {
+  background-color: #1a1b1d !important;
+  color: #d0d0d0 !important;
+  border-color: #2e2f31 !important;
+}
+
+.dark .ant-table-tbody > tr:hover > td {
+  background-color: rgba(219, 232, 231, 0.06) !important;
+}
+
+.dark .ant-table-wrapper .ant-spin-nested-loading .ant-spin-container {
+  background-color: #1a1b1d !important;
+}
+
+.dark .ant-pagination .ant-pagination-item a,
+.dark .ant-pagination .ant-pagination-prev button,
+.dark .ant-pagination .ant-pagination-next button {
+  color: #d0d0d0 !important;
+}
+
+.dark .ant-pagination .ant-pagination-item-active {
+  border-color: #abae5d !important;
+  background-color: #abae5d20 !important;
+}
+
+.dark .ant-pagination .ant-pagination-item-active a {
+  color: #abae5d !important;
+}
+
+.dark .ant-btn-text .anticon {
+  color: #d0d0d0 !important;
+}
+
+.dark .ant-btn-text:hover .anticon {
+  color: #abae5d !important;
 }

@@ -1,11 +1,6 @@
 import api from './api';
 import { PaginatedResponse } from './types';
 
-// Interfaces - ajuste conforme sua API
-export interface Price {
-  cents: number;
-}
-
 export interface Product {
   id: string;
   createdAt: string;
@@ -13,25 +8,26 @@ export interface Product {
   _name: string;
   _description?: string;
   _category: string;
-  _price: Price;
+  _price_cents: number;
   _imageUrl?: string;
   _inStock: boolean;
+  message?: string;
 }
 
 export interface CreateProductDto {
-  _name: string;
-  _description?: string;
-  _category: string;
-  _price: Price;
-  _imageUrl?: string;
-  _inStock: boolean;
+  name: string;
+  description?: string;
+  category: string;
+  price_cents: number;
+  image_url?: string;
+  inStock: boolean;
 }
 
 export interface UpdateProductDto {
   _name?: string;
   _description?: string;
   _category?: string;
-  _price?: Price;
+  _price_cents?: number;
   _imageUrl?: string;
   _inStock?: boolean;
 }

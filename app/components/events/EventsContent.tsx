@@ -1,15 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Dropdown, Modal } from 'antd';
 import { PlusOutlined, EyeOutlined, EditOutlined, DeleteOutlined, MoreOutlined } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import eventsService from '../../services/eventsService';
 import { Event } from '../../services/eventsService';
 import Table from '../table';
+import { useRouter } from 'next/navigation';
 
 export default function EventsContent() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -20,9 +23,12 @@ export default function EventsContent() {
     queryFn: () => eventsService.getAll({ page, limit: pageSize }),
   });
 
+  const handleNew = () => {
+    router.push('/events/new');
+  };
+
   const handleView = (record: Event) => {
-    console.log('View event:', record);
-    // TODO: Implement view modal
+    router.push(`/events/view/${record.id}`);
   };
 
   const handleEdit = (record: Event) => {
@@ -41,7 +47,7 @@ export default function EventsContent() {
         await eventsService.delete(selectedEvent.id);
         setDeleteModalVisible(false);
         setSelectedEvent(null);
-        // TODO: Invalidate query to refresh data
+        queryClient.invalidateQueries({ queryKey: ['events'] });
       } catch (error) {
         console.error('Error deleting event:', error);
       }
@@ -90,6 +96,7 @@ export default function EventsContent() {
       title: 'Local',
       dataIndex: '_location' as keyof Event,
       key: '_location',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       render: (location: any) => location?.locationName || '-',
     },
     {
@@ -107,11 +114,13 @@ export default function EventsContent() {
       title: 'Preço',
       dataIndex: '_price' as keyof Event,
       key: '_price',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       render: (price: any) => `R$ ${(price.cents / 100).toFixed(2)}`,
     },
     {
       title: 'Ações',
       key: 'actions',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       render: (_: any, record: Event) => (
         <Dropdown menu={getActionMenu(record)} trigger={['click']}>
           <Button type="text" icon={<MoreOutlined />} />
@@ -123,13 +132,13 @@ export default function EventsContent() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Eventos</h1>
-        <Button type="primary" icon={<PlusOutlined />}>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Eventos</h1>
+        <Button type="primary" icon={<PlusOutlined />} onClick={handleNew}>
           Novo Evento
         </Button>
       </div>
       
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <Table
           data={data?.data || []}
           columns={columns}
@@ -162,7 +171,7 @@ export default function EventsContent() {
         cancelText="Cancelar"
         okButtonProps={{ danger: true }}
       >
-        <p>Tem certeza que deseja excluir o evento "{selectedEvent?._title}"?</p>
+        <p>Tem certeza que deseja excluir o evento &quot;{selectedEvent?._title}&quot;?</p>
       </Modal>
     </div>
   );
