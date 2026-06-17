@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gangah Dashboard Admin
 
-## Getting Started
+Painel administrativo para gerenciamento de produtos, eventos e registros.
 
-First, run the development server:
+## 🚀 Tecnologias Utilizadas
+
+- **Next.js 16.2.6** - Framework React com App Router
+- **React 19.2.4** - Biblioteca UI
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS 4** - Framework CSS
+- **Ant Design 6.4.2** - Biblioteca de componentes UI
+- **React Hook Form 7.76.0** - Gerenciamento de formulários
+- **Zod 4.4.3** - Validação de esquemas
+- **TanStack Query 5.100.10** - Gerenciamento de dados e cache
+- **TanStack Table 8.21.3** - Tabelas avançadas
+- **Axios 1.16.1** - Cliente HTTP
+- **Motion 12.38.0** - Animações
+
+## 📋 Funcionalidades
+
+- **Dashboard** - Visão geral do sistema
+- **Produtos** - Gerenciamento completo de produtos (criar, editar, visualizar)
+- **Eventos** - Gerenciamento de eventos (criar, editar, visualizar)
+- **Registros** - Visualização de registros
+- **Autenticação** - Sistema de login com JWT (access token + refresh token)
+- **Gestão de API** - Cliente HTTP configurado com interceptors para renovação automática de tokens
+
+## 🛠️ Como Iniciar
+
+### Pré-requisitos
+
+- Node.js instalado
+- npm ou yarn
+
+### Configuração
+
+1. Clone o repositório:
+```bash
+git clone <repository-url>
+cd gangah-dashboard-admin
+```
+
+2. Instale as dependências:
+```bash
+npm install
+```
+
+3. Configure as variáveis de ambiente:
+Crie ou edite o arquivo `.env.local`:
+```env
+NEXT_PUBLIC_API_URL=https://sua-api.com
+```
+
+### Executar em Desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O aplicativo estará disponível em [http://localhost:3001](http://localhost:3001)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts Disponíveis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Inicia o servidor de desenvolvimento (porta 3001)
+- `npm run build` - Cria uma build de produção
+- `npm start` - Inicia o servidor de produção
+- `npm run lint` - Executa o ESLint
 
-## Learn More
+## 📁 Estrutura do Projeto
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── app/
+│   ├── (admin)/           # Rotas protegidas do painel administrativo
+│   │   ├── dashboard/     # Dashboard principal
+│   │   ├── products/      # Gerenciamento de produtos
+│   │   ├── events/        # Gerenciamento de eventos
+│   │   └── registrations/ # Visualização de registros
+│   ├── login/             # Página de login
+│   └── services/          # Serviços e configurações de API
+├── components/            # Componentes reutilizáveis
+└── public/               # Arquivos estáticos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔐 Autenticação
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O sistema utiliza autenticação JWT com:
+- Access Token para autenticação de rotas
+- Refresh Token para renovação automática de sessão
+- Interceptors Axios para renovação transparente de tokens
+- Redirecionamento automático para login quando tokens expiram
 
-## Deploy on Vercel
+## 🏗️ Build para Produção
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 Desenvolvimento
+
+Para adicionar novas funcionalidades:
+1. Crie componentes na pasta `components/`
+2. Adicione rotas em `app/(admin)/`
+3. Utilize o serviço de API em `app/services/api.ts`
+4. Siga os padrões de código existentes (TypeScript, React Hooks)
+
+## 🌐 Deploy
+
+A maneira mais fácil de fazer deploy é usar a [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
+
+Consulte a [documentação de deploy do Next.js](https://nextjs.org/docs/app/building-your-application/deploying) para mais detalhes.
